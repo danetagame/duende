@@ -1,0 +1,1 @@
+<resources xmlns:tools="http://schemas.android.com/tools"><style name="Theme.Duende" parent="Theme.MaterialComponents.DayNight.DarkActionBar"><item name="colorPrimary">@color/primary_green</item><item name="colorPrimaryVariant">@color/primary_dark</item><item name="colorOnPrimary">#FFFFFF</item><item name="colorSecondary">@color/accent_amber</item></style></resources>

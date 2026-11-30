@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Alterar PIN"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+    <EditText
+        android:id="@+id/edtNovoPin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:hint="Novo PIN (4 dígitos)"
+        android:inputType="numberPassword"
+        android:maxLength="4" />
+    <EditText
+        android:id="@+id/edtConfirmarPin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:hint="Confirmar Novo PIN"
+        android:inputType="numberPassword"
+        android:maxLength="4" />
+    <Button
+        android:id="@+id/btnSalvarPin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Salvar PIN" />
+</LinearLayout>
