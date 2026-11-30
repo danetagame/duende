@@ -10,6 +10,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      APPETIZE_TOKEN: ${{ secrets.APPETIZE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,3 +42,20 @@ jobs:
           name: Duende APK ${{ github.run_number }}
           files: Duende.apk
           make_latest: true
+
+      - name: Enviar APK para o Appetize
+        if: ${{ env.APPETIZE_TOKEN != '' }}
+        run: |
+          URL="https://github.com/${{ github.repository }}/releases/download/apk-${{ github.run_number }}/Duende.apk"
+          curl -sS -X POST https://api.appetize.io/v1/apps \
+            -H "X-API-KEY: $APPETIZE_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"url\":\"$URL\",\"platform\":\"android\",\"fileType\":\"apk\",\"note\":\"Duende ${{ github.run_number }}\",\"timeout\":300}" \
+            -o appetize.json
+          KEY=$(python3 -c "import json;print(json.load(open('appetize.json')).get('publicKey',''))")
+          if [ -z "$KEY" ]; then
+            echo "Resposta do Appetize:"; cat appetize.json; exit 1
+          fi
+          echo "Abrir no Appetize: https://appetize.io/app/$KEY"
+          echo "## Abrir o Duende no Appetize" >> $GITHUB_STEP_SUMMARY
+          echo "https://appetize.io/app/$KEY" >> $GITHUB_STEP_SUMMARY
