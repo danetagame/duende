@@ -28,7 +28,7 @@ public class ConfigPinActivity extends AppCompatActivity {
             String novoPin = edtNovoPin.getText().toString().trim();
             String confirmacao = edtConfirmarPin.getText().toString().trim();
 
-            if (!novoPin.matches("\d{4}")) {
+            if (!novoPin.matches("\\d{4}")) {
                 edtNovoPin.setError("Digite exatamente 4 números");
                 return;
             }
